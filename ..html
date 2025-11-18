@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon Babyyyy! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff8fa3;
+            --secondary: #ffccd5;
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Floating hearts background animation */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 143, 163, 0.2);
+            z-index: -1;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            text-shadow: 2px 2px 0px #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(255, 143, 163, 0.3);
+            border: 2px solid #fff;
+        }
+
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            overflow: hidden;
+            border: 5px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Interactive Buttons */
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Pacifico', cursive;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(255, 143, 163, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 143, 163, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .playlist-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Falling Emojis Animation */
+        .emoji-rain {
+            position: fixed;
+            top: -10%;
+            font-size: 2rem;
+            z-index: 100;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-heart" style="top: 10%; left: 10%; font-size: 3rem;">❤️</div>
+    <div class="bg-heart" style="top: 20%; right: 15%; font-size: 2rem;">🩹</div>
+    <div class="bg-heart" style="top: 70%; left: 20%; font-size: 4rem;">🧸</div>
+    <div class="bg-heart" style="top: 60%; right: 10%; font-size: 2.5rem;">✨</div>
+
+    <div class="container">
+        
+        <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Cute Pug">
+        </div>
+
+        <h1>Get Well Soon, [Lovee uuuu]!</h1>
+        
+        <p>
+            I hate that you're feeling sick right now. 🥺 <br>
+            Just wanted to send a little sunshine your way. 
+            Take your meds, drink lots of water, and rest up.
+            I miss your smile!
+        </p>
+
+        <button class="btn" onclick="sendHugs()">Send Virtual Hugs 🤗</button>
+        
+        <br>
+
+        <a href="https://music.youtube.com/watch?v=ws5K_5G_xvI&list=RDCLAK5uy_nBE4bLuBHUXWZrF59ZrkPEToKt8M_I3Vc" target="_blank" class="playlist-link">
+            🎵 Click here for some chill vibes
+        </a>
+
+    </div>
+
+    <script>
+        function sendHugs() {
+            const container = document.body;
+            const emojis = ['❤️', '🧸', '💊', '🍊', '✨', '🤗', '🍜'];
+            
+            // Create 30 falling emojis
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.classList.add('emoji-rain');
+                emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Random positioning
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.animationDuration = Math.random() * 2 + 2 + 's'; // Between 2-4 seconds
+                emoji.style.opacity = Math.random();
+                emoji.style.fontSize = Math.random() * 1 + 1 + 'rem';
+                
+                container.appendChild(emoji);
+
+                // Remove element after animation finishes
+                setTimeout(() => {
+                    emoji.remove();
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
